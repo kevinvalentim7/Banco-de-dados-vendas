@@ -2,7 +2,6 @@ create database vendasJogos;
 
 use vendasJogos;
 
-
 create table produtos (
     idproduto int auto_increment,
     nome_produto varchar(100),
@@ -31,9 +30,9 @@ values
 
 select * from produtos;
 
-
+drop table endereco;
 create table endereco(
-	idEndereco varchar(10) not null ,
+	idEndereco int not null ,
     cep varchar(9) not null,
     rua varchar (100) not null,
     bairro varchar(50) not null,
@@ -1151,13 +1150,13 @@ values
 (606634, 6765235, 'Rua AbÍlio Antônio Moacir de Souza Rodrigues', 'Jardim São Mateus', 'Taboão da Serra', 'SP'),
 (606635, 6784297, 'Rua Paulo Freire', 'Sítio das Madres', 'Taboão da Serra', 'SP'),
 (606636, 6764431, 'Alameda Humberta Hermes', 'Parque Albina', 'Taboão da Serra', 'SP'),
-(606637, 6780245, 'Praça José Franco', 'Arraial Paulista', 'Taboão da Serra', 'SP');
+(606637, 6780245, 'Praça José Franco', 'Arraial Paulista', 'Taboão da Serra', 'SP'),
 
 
 /*
   CEPs para Embu das Artes
 */
-insert into tbl_endereco (id, cep, logradouro, bairro, cidade, estado) VALUES
+
 (457259, 6814335, 'Rua Louveira', 'Jardim São Francisco', 'Embu das Artes', 'SP'),
 (457260, 6810690, 'Servidãoo A', 'Vila Regina', 'Embu das Artes', 'SP'),
 (457261, 6805070, 'Rua Abel', 'Jardim Santa Luzia', 'Embu das Artes', 'SP'),
@@ -2226,3 +2225,57 @@ insert into tbl_endereco (id, cep, logradouro, bairro, cidade, estado) VALUES
 (458324, 6843445, 'Rua Julieta Jacyra Gallo', 'Chácaras Lidia', 'Embu das Artes', 'SP'),
 (458325, 6843448, 'Rua dos Ex-Combatentes', 'Chácaras Lidia', 'Embu das Artes', 'SP'),
 (458326, 6843450, 'Rua Waldomiro Gallo', 'Chácaras Lidia', 'Embu das Artes', 'SP');
+
+create table clientes (
+    idCliente int auto_increment,
+    cpf char(14) not null,
+    numeroCasaCliente int not null,
+    sexoCliente char(1) default 'M',
+    clienteAtivo boolean default true,
+    idEndereco int,
+    primary key (idCliente),
+    foreign key (idEndereco) references endereco(idEndereco)
+);
+
+
+create table pedidos (
+    idPedido int auto_increment,
+    qtde int not null,
+    idProduto int not null,
+    idCliente int not null,
+    precoProduto decimal(10,2),
+    primary key (idPedido),
+    foreign key (idProduto) references produtos(idProduto),
+    foreign key (idCliente) references  clientes(idCliente)
+);
+
+insert into clientes (cpf, numeroCasaCliente, sexoCliente, clienteAtivo, idEndereco)
+value
+('123.456.789-00', 101, 'M', true, 458326),
+('234.567.890-11', 202, 'F', true, 458323),
+('345.678.901-22', 303, 'M', true, 457398),
+('456.789.012-33', 404, 'F', true, 606567),
+('567.890.123-44', 505, 'M', true, 606574),
+('678.901.234-55', 606, 'F', true, 606559),
+('789.012.345-66', 707, 'M', true, 606415),
+('890.123.456-77', 808, 'F', true, 606409),
+('901.234.567-88', 909, 'M', true, 457260),
+('012.345.678-99', 100, 'F', true, 457266);
+
+alter table pedidos
+drop column precoProduto;
+
+insert into pedidos (qtde, idProduto, idCliente)
+values
+(1, 1, 1),
+(2, 2, 2),
+(1, 3, 3),
+(1, 4, 4),
+(2, 5, 5),
+(1, 6, 6),
+(1, 7, 7),
+(3, 8, 8),
+(1, 9, 9),
+(2, 10, 10);
+
+select * from pedidos;
